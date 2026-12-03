@@ -1,4 +1,4 @@
-// import 'style.css'
+// import './style.css'
 
 /** Decode a sealed crossword answer (reversed + XOR + base64). */
 function unlock(token) {
@@ -11,74 +11,67 @@ function unlock(token) {
     .join('')
 }
 
-const ROWS = 11
-const COLS = 12
+const ROWS = 12
+const COLS = 14
 
 /**
  * Classic New Year crossword for kids.
  * Answers are sealed so they are not readable in source as plain text.
+ * Layout follows classic run rules: every contiguous white row/column
+ * segment of length >= 2 is exactly one listed word (no glued ghosts).
  */
 const ENTRIES = [
   {
-    id: 'moroz',
-    num: 1,
-    dir: 'across',
-    row: 0,
-    col: 7,
-    seal: '0JDQltCp0JTQlw==',
-    clue: 'Сильный зимний холод, щиплет щёки',
-  },
-  {
-    id: 'mandarin',
+    id: 'sneg',
     num: 1,
     dir: 'down',
     row: 0,
-    col: 7,
+    col: 6,
+    seal: '0JTQndCU0Ks=',
+    clue: 'Белый и пушистый, падает с неба',
+  },
+  {
+    id: 'shar',
+    num: 2,
+    dir: 'down',
+    row: 1,
+    col: 8,
+    seal: '0KfQmNCh',
+    clue: 'Круглое блестящее украшение на ёлке',
+  },
+  {
+    id: 'mandarin',
+    num: 3,
+    dir: 'down',
+    row: 1,
+    col: 11,
     seal: '0JrQkNCp0JrQn9Ca0JjQlQ==',
     clue: 'Оранжевый новогодний фрукт',
   },
   {
-    id: 'svecha',
-    num: 2,
-    dir: 'across',
-    row: 1,
-    col: 3,
-    seal: '0JfQr9Cc0JjQqg==',
-    clue: 'Горит на праздничном столе',
-  },
-  {
     id: 'salyut',
-    num: 3,
+    num: 4,
     dir: 'down',
     row: 2,
-    col: 1,
+    col: 13,
     seal: '0KXQptCS0JrQqg==',
     clue: 'Яркие вспышки в новогоднем небе',
   },
   {
     id: 'girlyanda',
-    num: 4,
-    dir: 'across',
-    row: 2,
-    col: 2,
-    seal: '0JfQnNCU0KXQkNCn0JDQmg==',
-    clue: 'Огоньки, которыми украшают ёлку',
-  },
-  {
-    id: 'zvezda',
     num: 5,
     dir: 'across',
     row: 3,
-    col: 3,
-    seal: '0JfQnNCe0J/QmdCQ',
-    clue: 'Светит на самой макушке ёлки',
+    col: 6,
+    seal: '0JfQnNCU0KXQkNCn0JDQmg==',
+    clue: 'Огоньки, которыми украшают ёлку',
   },
   {
     id: 'hlopushka',
     num: 6,
     dir: 'across',
-    row: 4,
-    col: 0,
+    row: 5,
+    col: 4,
     seal: '0JfQktCh0KnQlNCZ0JPQrA==',
     clue: 'Бах! — и летит конфетти',
   },
@@ -86,46 +79,55 @@ const ENTRIES = [
     id: 'podarok',
     num: 7,
     dir: 'down',
-    row: 4,
-    col: 3,
+    row: 5,
+    col: 7,
     seal: '0J3QltCp0JrQn9CZ0Jc=',
     clue: 'Что лежит под ёлкой в красивой коробке',
   },
   {
-    id: 'shar',
+    id: 'svecha',
     num: 8,
-    dir: 'across',
-    row: 5,
-    col: 5,
-    seal: '0KfQmNCh',
-    clue: 'Круглое блестящее украшение на ёлке',
+    dir: 'down',
+    row: 7,
+    col: 3,
+    seal: '0JfQr9Cc0JjQqg==',
+    clue: 'Горит на праздничном столе',
   },
   {
-    id: 'elka',
+    id: 'zvezda',
     num: 9,
     dir: 'across',
-    row: 7,
-    col: 0,
-    seal: '0JfQktCS0J8=',
-    clue: 'Зелёная красавица в доме на праздник',
+    row: 8,
+    col: 2,
+    seal: '0JfQnNCe0J/QmdCQ',
+    clue: 'Светит на самой макушке ёлки',
   },
   {
     id: 'sanki',
     num: 10,
     dir: 'across',
-    row: 7,
-    col: 5,
+    row: 8,
+    col: 9,
     seal: '0J/QktCU0JrQqg==',
     clue: 'На них весело мчатся с горки',
   },
   {
-    id: 'sneg',
-    num: 10,
-    dir: 'down',
-    row: 7,
-    col: 5,
-    seal: '0JTQndCU0Ks=',
-    clue: 'Белый и пушистый, падает с неба',
+    id: 'moroz',
+    num: 11,
+    dir: 'across',
+    row: 10,
+    col: 6,
+    seal: '0JDQltCp0JTQlw==',
+    clue: 'Сильный зимний холод, щиплет щёки',
+  },
+  {
+    id: 'elka',
+    num: 12,
+    dir: 'across',
+    row: 11,
+    col: 0,
+    seal: '0JfQktCS0J8=',
+    clue: 'Зелёная красавица в доме на праздник',
   },
 ]
 
