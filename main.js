@@ -1,4 +1,4 @@
-import './style.css'
+import 'style.css'
 
 /** Decode a sealed crossword answer (reversed + XOR + base64). */
 function unlock(token) {
