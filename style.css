@@ -119,7 +119,7 @@ body::before {
 }
 
 .page {
-  width: min(1100px, calc(100% - 2rem));
+  width: min(1200px, calc(100% - 2rem));
   margin: 0 auto;
   padding: 1.75rem 0 3rem;
 }
@@ -149,7 +149,7 @@ body::before {
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(280px, 420px) minmax(280px, 1fr);
+  grid-template-columns: max-content minmax(260px, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -196,10 +196,10 @@ body::before {
 }
 
 .crossword {
-  --cell-size: 32px;
+  --cell-size: 28px;
   display: grid;
-  grid-template-columns: repeat(12, var(--cell-size));
-  grid-template-rows: repeat(11, var(--cell-size));
+  grid-template-columns: repeat(14, var(--cell-size));
+  grid-template-rows: repeat(12, var(--cell-size));
   gap: 0;
   width: max-content;
   margin: 0 auto;
@@ -209,14 +209,14 @@ body::before {
 
 .cell {
   position: relative;
-  width: var(--cell-size, 34px);
-  height: var(--cell-size, 34px);
+  width: var(--cell-size);
+  height: var(--cell-size);
   border: 1px solid #7f8f84;
   background: var(--cell);
   color: var(--ink);
   font-family: 'Nunito', sans-serif;
   font-weight: 800;
-  font-size: calc(var(--cell-size, 34px) * 0.48);
+  font-size: calc(var(--cell-size) * 0.48);
   line-height: 1;
   display: flex;
   align-items: center;
